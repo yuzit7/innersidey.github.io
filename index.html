@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InnersideY - Watchlist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>InnersideY</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#obsessions">Current Obsessions</a>
+            <a href="#series">All-Time Series</a>
+            <a href="#movies">All-Time Movies</a>
+            <a href="#social">Social</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h2>Welcome to My Watchlist</h2>
+        <p>My personal collection of series and movies I love and recommend.</p>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>This is my colorful corner of the internet where I share what I’m currently watching and my all-time favorites.</p>
+    </section>
+
+    <section id="obsessions">
+        <h2>My Current Obsessions</h2>
+        <div class="slider autoplay" id="obsessions-slider">
+            <div class="slide"><img src="images/current1.jpg" alt="Current obsession 1"></div>
+            <div class="slide"><img src="images/current2.jpg" alt="Current obsession 2"></div>
+            <div class="slide"><img src="images/current3.jpg" alt="Current obsession 3"></div>
+        </div>
+    </section>
+
+    <section id="series">
+        <h2>All-Time Favorite Series</h2>
+        <div class="slider autoplay" id="series-slider">
+            <div class="slide"><img src="images/series1.jpg" alt="Series 1"></div>
+            <div class="slide"><img src="images/series2.jpg" alt="Series 2"></div>
+            <div class="slide"><img src="images/series3.jpg" alt="Series 3"></div>
+        </div>
+    </section>
+
+    <section id="movies">
+        <h2>All-Time Favorite Movies</h2>
+        <div class="slider autoplay" id="movies-slider">
+            <div class="slide"><img src="images/movie1.jpg" alt="Movie 1"></div>
+            <div class="slide"><img src="images/movie2.jpg" alt="Movie 2"></div>
+            <div class="slide"><img src="images/movie3.jpg" alt="Movie 3"></div>
+        </div>
+    </section>
+
+    <section id="social">
+        <h2>Find Me Online</h2>
+        <p>
+            <a href="#">Instagram</a> |
+            <a href="#">Twitter</a> |
+            <a href="#">YouTube</a>
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2025 InnersideY</p>
+    </footer>
+
+    <script>
+        function autoPlaySlider(sliderId, interval = 3000) {
+            const slider = document.getElementById(sliderId);
+            let index = 0;
+            setInterval(() => {
+                const slides = slider.querySelectorAll('.slide');
+                index = (index + 1) % slides.length;
+                slider.style.transform = `translateX(-${index * 100}%)`;
+            }, interval);
+        }
+
+        document.querySelectorAll('.autoplay').forEach(slider => {
+            slider.style.display = 'flex';
+            slider.style.transition = 'transform 0.5s ease-in-out';
+            slider.style.width = '300%';
+        });
+
+        autoPlaySlider('obsessions-slider');
+        autoPlaySlider('series-slider');
+        autoPlaySlider('movies-slider');
+    </script>
+</body>
+</html>
